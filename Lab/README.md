@@ -8,13 +8,6 @@
 
 The protected no-argument constructor lets CDI create a subclass proxy for the normal-scoped bean. It cannot be private because the proxy must be able to call it; the injectable constructor supplies the repository.
 
-### Part A checkpoint
-
-- Deployment result: _pending_ (record any server error if present).
-- `GET /api/books` result: _pending_; expected `[]`.
-
-## Part B
-
 ### Concurrency question
 
 Where is the race if two requests borrow the last copy at once?
