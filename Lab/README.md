@@ -26,10 +26,6 @@ The protected no-argument constructor lets CDI create a subclass proxy for the n
 Where is the race if two requests borrow the last copy at once?
 - between checking that the book is available and marking it unavailable/creating the loan. Without an atomic transaction or synchronization, both requests can pass the check before either records the loan.
 
-### Debugging question
-
-What ran before your code on the borrow request? 
-- the HTTP server and RESTEasy matched the request, performed parameter/body conversion and CDI proxy/interceptor dispatch before entering `LoanService.borrow`. Record the actual call-stack frames you see: _pending_.
 
 ### Solo checkpoint B
 
@@ -40,15 +36,4 @@ What ran before your code on the borrow request?
 - Why should the black-box test still pass if WildFly is replaced by another runtime?
 
   It tests the HTTP contract—requests, statuses, headers, and response bodies—rather than container internals, so any runtime implementing the same application behavior should satisfy it.
-
-### Break-and-observe notes
-
-- Create valid book: observed status and `Location`: _pending_.
-- Blank title: observed status and problem body: _pending_.
-- Three CDI “Learn by breaking” console excerpts: _pending; paste exact messages after running and undoing each break_.
-
-### Checkpoint B
-
-- Eight black-box tests: _pending; record run result_.
-- Debugger sentence/call-stack evidence: _pending_.
 
