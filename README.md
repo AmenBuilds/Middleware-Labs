@@ -1,1 +1,1 @@
-# Campus Library: Jakarta EE vs .NET
+# Lab: Jakarta EE vs .NET
