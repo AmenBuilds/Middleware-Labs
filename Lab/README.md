@@ -1,7 +1,5 @@
 # Lab 2 notes
 
-Only prompts that ask for notes or answers are collected here. Record observed console output while doing the exercises; do not treat expected outcomes below as observations.
-
 ## Part A
 
 ### CDI wiring and proxy constructor
@@ -25,11 +23,13 @@ The protected no-argument constructor lets CDI create a subclass proxy for the n
 
 ### Concurrency question
 
-Where is the race if two requests borrow the last copy at once? **Answer:** between checking that the book is available and marking it unavailable/creating the loan. Without an atomic transaction or synchronization, both requests can pass the check before either records the loan.
+Where is the race if two requests borrow the last copy at once?
+- between checking that the book is available and marking it unavailable/creating the loan. Without an atomic transaction or synchronization, both requests can pass the check before either records the loan.
 
 ### Debugging question
 
-What ran before your code on the borrow request? **Answer to verify in the debugger:** the HTTP server and RESTEasy matched the request, performed parameter/body conversion and CDI proxy/interceptor dispatch before entering `LoanService.borrow`. Record the actual call-stack frames you see: _pending_.
+What ran before your code on the borrow request? 
+- the HTTP server and RESTEasy matched the request, performed parameter/body conversion and CDI proxy/interceptor dispatch before entering `LoanService.borrow`. Record the actual call-stack frames you see: _pending_.
 
 ### Solo checkpoint B
 
