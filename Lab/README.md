@@ -8,12 +8,6 @@
 
 The protected no-argument constructor lets CDI create a subclass proxy for the normal-scoped bean. It cannot be private because the proxy must be able to call it; the injectable constructor supplies the repository.
 
-### Break-and-observe notes — fill in after running each break
-
-- Second unqualified `BookRepository`: **Observed deployment error:** _pending_. **Did it appear only after an injection point used the interface?** _pending_.
-- Remove `@ApplicationScoped` from the repository: **Observed data behavior across two POSTs and a GET:** _pending_. `@Dependent` means each injection point gets a dependent instance whose lifecycle follows its owner; it does not provide one shared application-wide repository instance.
-- Make the `@Inject` constructor private: **Observed proxy creation error:** _pending_. Compare its exact wording with the protected/no-arg version: _pending_.
-
 ### Part A checkpoint
 
 - Deployment result: _pending_ (record any server error if present).
